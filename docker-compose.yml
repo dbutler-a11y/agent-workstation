@@ -1,0 +1,53 @@
+# Claude Code Discord Bot - Docker Compose Configuration
+# DEPRECATED: Bot now runs directly via pm2 to use Claude Max plan auth.
+# Docker can't access the host's Claude login session.
+# Use instead: cd /root/claude-code-discord && pm2 start ecosystem.config.js
+
+services:
+  claude-bot:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: claude-code-discord
+    restart: unless-stopped
+
+    environment:
+      - DISCORD_TOKEN=${DISCORD_TOKEN}
+      - APPLICATION_ID=${APPLICATION_ID}
+      - WORK_DIR=${WORK_DIR:-/app/workspace}
+      - USER_ID=${USER_ID:-}
+      - CATEGORY_NAME=${CATEGORY_NAME:-claude-code}
+      - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY}
+
+    volumes:
+      - bot-data:/app/.bot-data
+      - /root/projects:/app/workspace
+
+    deploy:
+      resources:
+        limits:
+          cpus: '2'
+          memory: 2G
+        reservations:
+          cpus: '0.5'
+          memory: 512M
+
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+    security_opt:
+      - no-new-privileges:true
+
+    networks:
+      - claude-network
+
+volumes:
+  bot-data:
+    driver: local
+
+networks:
+  claude-network:
+    driver: bridge

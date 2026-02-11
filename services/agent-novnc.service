@@ -1,0 +1,13 @@
+[Unit]
+Description=noVNC Web Proxy for Agent Workstation
+After=agent-x11vnc.service
+Requires=agent-x11vnc.service
+
+[Service]
+Type=simple
+ExecStart=/opt/noVNC/utils/novnc_proxy --vnc localhost:5900 --listen 6080
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

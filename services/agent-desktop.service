@@ -1,0 +1,14 @@
+[Unit]
+Description=XFCE Desktop for Agent Workstation
+After=agent-xvfb.service
+Requires=agent-xvfb.service
+
+[Service]
+Type=simple
+Environment=DISPLAY=:99
+ExecStart=/usr/bin/startxfce4
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

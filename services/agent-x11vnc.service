@@ -1,0 +1,13 @@
+[Unit]
+Description=x11vnc Server for Agent Workstation
+After=agent-xvfb.service agent-desktop.service
+Requires=agent-xvfb.service
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/x11vnc -display :99 -forever -rfbauth /root/.vnc/passwd -shared -noxdamage
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
